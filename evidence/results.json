@@ -1,0 +1,344 @@
+{
+  "lab": "netlab-04-guesthouse-pat",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "1da35ce265a04ef36bdff1b9f750411124ac012e8e7cc7242781b67aa07e5421",
+    "lab.pkt": "daa0ee55223eb1b1b145ad653439993b61d79265e0add8035e314f10b86dd164",
+    "evidence/topology.png": "f2b1bc768e2fd8162fa47472bd0fe5550baf812b7b17c63e7041812e9b865782"
+  },
+  "packetBytes": 64013,
+  "devices": 7,
+  "links": 6,
+  "offline": {
+    "negativeTestsPassed": 8,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 7,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 6,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "selected routes",
+      "source": "R1",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "203.0.113.2"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "203.0.113.2",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://198.51.100.10",
+      "expectation": "retrieve netlab-04-SRV1",
+      "actual": {
+        "url": "http://198.51.100.10",
+        "text": "netlab-04-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://198.51.100.10",
+      "expectation": "retrieve netlab-04-SRV1",
+      "actual": {
+        "url": "http://198.51.100.10",
+        "text": "netlab-04-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "PAT source selection",
+      "source": "R1",
+      "destination": "outside G0/0",
+      "expectation": "ACL 1 selects 10.4.10.0/24; G0/1 inside, G0/0 outside",
+      "actual": {
+        "ports": [
+          {
+            "port": "GigabitEthernet0/0",
+            "nat_mode": "outside"
+          },
+          {
+            "port": "GigabitEthernet0/1",
+            "nat_mode": "inside"
+          }
+        ],
+        "acls": [
+          {
+            "id": "1",
+            "type": "standard",
+            "commands": [
+              "permit 10.4.10.0 0.0.0.255"
+            ]
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "no private return route",
+      "source": "R2",
+      "destination": "IPv4 RIB",
+      "expectation": "only external and transit connected/local prefixes",
+      "actual": [
+        "198.51.100.0/24",
+        "198.51.100.1/32",
+        "203.0.113.0/30",
+        "203.0.113.2/32"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "simultaneous PAT mappings",
+      "source": "PC1, PC2",
+      "destination": "198.51.100.10:80",
+      "expectation": "two private clients, one external IP and distinct TCP ports",
+      "actual": [
+        {
+          "insideGlobalIp": "203.0.113.1",
+          "insideGlobalPort": 1025,
+          "insideLocalIp": "10.4.10.11",
+          "insideLocalPort": 1025,
+          "outsideGlobalIp": "198.51.100.10",
+          "outsideGlobalPort": 80,
+          "outsideLocalIp": "198.51.100.10",
+          "outsideLocalPort": 80,
+          "protocol": 6
+        },
+        {
+          "insideGlobalIp": "203.0.113.1",
+          "insideGlobalPort": 1024,
+          "insideLocalIp": "10.4.10.12",
+          "insideLocalPort": 1025,
+          "outsideGlobalIp": "198.51.100.10",
+          "outsideGlobalPort": 80,
+          "outsideLocalIp": "198.51.100.10",
+          "outsideLocalPort": 80,
+          "protocol": 6
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 7,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 6,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "selected routes",
+      "source": "R1",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "203.0.113.2"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "203.0.113.2",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://198.51.100.10",
+      "expectation": "retrieve netlab-04-SRV1",
+      "actual": {
+        "url": "http://198.51.100.10",
+        "text": "netlab-04-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://198.51.100.10",
+      "expectation": "retrieve netlab-04-SRV1",
+      "actual": {
+        "url": "http://198.51.100.10",
+        "text": "netlab-04-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "PAT source selection",
+      "source": "R1",
+      "destination": "outside G0/0",
+      "expectation": "ACL 1 selects 10.4.10.0/24; G0/1 inside, G0/0 outside",
+      "actual": {
+        "ports": [
+          {
+            "port": "GigabitEthernet0/0",
+            "nat_mode": "outside"
+          },
+          {
+            "port": "GigabitEthernet0/1",
+            "nat_mode": "inside"
+          }
+        ],
+        "acls": [
+          {
+            "id": "1",
+            "type": "standard",
+            "commands": [
+              "permit 10.4.10.0 0.0.0.255"
+            ]
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "no private return route",
+      "source": "R2",
+      "destination": "IPv4 RIB",
+      "expectation": "only external and transit connected/local prefixes",
+      "actual": [
+        "198.51.100.0/24",
+        "198.51.100.1/32",
+        "203.0.113.0/30",
+        "203.0.113.2/32"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "simultaneous PAT mappings",
+      "source": "PC1, PC2",
+      "destination": "198.51.100.10:80",
+      "expectation": "two private clients, one external IP and distinct TCP ports",
+      "actual": [
+        {
+          "insideGlobalIp": "203.0.113.1",
+          "insideGlobalPort": 1025,
+          "insideLocalIp": "10.4.10.11",
+          "insideLocalPort": 1025,
+          "outsideGlobalIp": "198.51.100.10",
+          "outsideGlobalPort": 80,
+          "outsideLocalIp": "198.51.100.10",
+          "outsideLocalPort": 80,
+          "protocol": 6
+        },
+        {
+          "insideGlobalIp": "203.0.113.1",
+          "insideGlobalPort": 1024,
+          "insideLocalIp": "10.4.10.12",
+          "insideLocalPort": 1025,
+          "outsideGlobalIp": "198.51.100.10",
+          "outsideGlobalPort": 80,
+          "outsideLocalIp": "198.51.100.10",
+          "outsideLocalPort": 80,
+          "protocol": 6
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
