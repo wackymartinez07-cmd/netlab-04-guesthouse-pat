@@ -75,6 +75,12 @@ pt_web_browser {"device":"PC2","url":"http://198.51.100.10"}
 
 Read `pt_read_nat` immediately after **each** web request. Compare inside-local and inside-global endpoints in the second table, not just packet counters. Run `pt_read_routes` on R2 to exclude a bypass via a private or default route. Do not require particular translated ports on a new run.
 
+### Rebuild the editable diagram
+
+The saved project already includes the guesthouse story and the inside-to-outside translation diagram. On a **fresh deployment only**, load [presentation.json](presentation.json). Pass its `description` to `pt_project_metadata`, then pass each object in `notes` directly to `pt_add_note` in order. Keep the HTML intact. The port examples record one observation; they do not configure PAT. Edit the labels if you change the addressing.
+
+Layout inspiration: [routing and address translation flow](https://github.com/dretcanu/enterprise-campus-network-design/blob/HEAD/diagrams/nat-routing-flow.png).
+
 ### Persistence and scope
 
 After all normal checks pass, call `pt_cli` with `commands=["enable","write memory"]` on R1, R2, SW1, SW2. Require IOS confirmation. Save with `pt_save_project(filename="lab.pkt", directory=<new absolute directory>, overwrite=false)`, check its nonzero size, then `pt_open_project(path=<absolute saved file>)`. Advance time, repeat the inventory and normal probes without setup, and capture `pt_screenshot(filename="netlab-04-guesthouse-pat")`. Verify project identity before restoring the clean baseline.

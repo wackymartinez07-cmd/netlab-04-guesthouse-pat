@@ -1,0 +1,55 @@
+{
+  "description": "04   /   Guesthouse | One address, two guests\n\nTwo travelers are reserving seats at the same time. The guesthouse has only one address on the uplink.\n\nBoth guest PCs need access to an external booking page through one outside IPv4 address. R1 translates guest TCP connections with interface overload and defaults to R2. R2 has no route back to the private LAN.\n\nTest: Read pt_read_nat immediately after **each** web request. Compare inside-local and inside-global endpoints in the second table, not just packet counters. Run pt_read_routes on R2 to exclude a bypass via a private or default route. Do not require particular translated ports on a new run.\n\nExpected: Both guests retrieved netlab-04-SRV1. R1 translated 10.4.10.11 and 10.4.10.12 to 203.0.113.1 using TCP ports 1025 and 1024 respectively. Both entries coexisted; after reopening the clients created fresh translations.",
+  "notes": [
+    {
+      "x": 42,
+      "y": 38,
+      "text": "<table width=\"355\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   04     GUESTHOUSE PAT</span><br><span style=\"font-size:22px;color:#FFFFFF;font-weight:bold;\">One address, two guests</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">Two travelers book tickets at the same<br>time. The guesthouse has just one address<br>on its uplink.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Open 198.51.100.10 from each PC. Read the<br>NAT table immediately after each page<br>loads.</span></td></tr></table>"
+    },
+    {
+      "x": 1516,
+      "y": 38,
+      "text": "<table width=\"354\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">PORT TRANSLATION   /   OBSERVED</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">10.4.10.11</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">→</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">203.0.113.1:1025</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">10.4.10.12</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">→</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">203.0.113.1:1024</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">Example TCP ports, not fixed assignments.<br>Both sessions reached port 80.</span></td></tr></table>"
+    },
+    {
+      "x": 779,
+      "y": 31,
+      "text": "<table width=\"304\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#EFEAFF\" align=\"center\"><span style=\"font-size:13px;color:#564794;font-weight:bold;\">TRANSIT   /   203.0.113.0/30</span></td></tr></table>"
+    },
+    {
+      "x": 603,
+      "y": 125,
+      "text": "<table width=\"255\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#FFF1D5\" align=\"left\"><span style=\"font-size:14px;color:#8C5007;font-weight:bold;\">R1   /   Port overload</span><br><span style=\"font-size:13px;color:#162F49;\">Inside G0/1   ·   Outside G0/0</span></td></tr></table>"
+    },
+    {
+      "x": 1006,
+      "y": 125,
+      "text": "<table width=\"265\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#142D48;font-weight:bold;\">R2   /   Upstream router</span><br><span style=\"font-size:13px;color:#162F49;\">No return route to 10.4.10.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 603,
+      "y": 288,
+      "text": "<table width=\"233\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">GUEST LAN   /   10.4.10.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 1390,
+      "y": 288,
+      "text": "<table width=\"290\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">OUTSIDE   /   198.51.100.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 203,
+      "y": 614,
+      "text": "<table width=\"246\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Guest 01   /   Inside local</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.4.10.11/24   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 623,
+      "y": 614,
+      "text": "<table width=\"246\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Guest 02   /   Inside local</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.4.10.12/24   ·   SW1 F0/2</span></td></tr></table>"
+    },
+    {
+      "x": 1203,
+      "y": 614,
+      "text": "<table width=\"246\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">External booking page</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">198.51.100.10/24   ·   SW2 F0/1</span></td></tr></table>"
+    }
+  ]
+}
